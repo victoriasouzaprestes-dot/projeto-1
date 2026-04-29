@@ -1,0 +1,443 @@
+# projeto-1
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazenda Verde - Controle Financeiro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2d5a27;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #5a7d4f;
+            font-size: 1.2em;
+        }
+
+        /* Main Screen */
+        .main-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .entrada { color: #27ae60; }
+        .saida { color: #e74c3c; }
+        .saldo { color: #3498db; }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-entrada {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .btn-saida {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Secondary Screen */
+        .secondary-screen {
+            display: none;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+        }
+
+        .back-btn {
+            background: #95a5a6;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Form */
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2d5a27;
+        }
+
+        .form-group input, .form-group select {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1.1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .submit-btn {
+            grid-column: span 2;
+            padding: 20px;
+            font-size: 1.3em;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Transactions List */
+        .transactions {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .transaction-type {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .transaction-entrada { color: #27ae60; }
+        .transaction-saida { color: #e74c3c; }
+
+        .transaction-value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 250px;
+                justify-content: center;
+            }
+        }
+
+        /* Active state */
+        .secondary-screen.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 Fazenda Verde</h1>
+            <p class="subtitle">Controle Financeiro - Entradas e Saídas</p>
+        </header>
+
+        <!-- Tela Principal -->
+        <div class="main-screen" id="mainScreen">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value entrada">R$ 45.780,00</div>
+                    <div class="stat-label">Entradas Totais</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value saida">R$ 32.450,00</div>
+                    <div class="stat-label">Saídas Totais</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value saldo">R$ 13.330,00</div>
+                    <div class="stat-label">Saldo Atual</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-entrada" onclick="showForm('entrada')">
+                    ➕ Nova Entrada
+                </button>
+                <button class="btn btn-saida" onclick="showForm('saida')">
+                    ➖ Nova Saída
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela Secundária (Formulário) -->
+        <div class="secondary-screen" id="secondaryScreen">
+            <button class="back-btn" onclick="showMainScreen()">
+                ← Voltar ao Dashboard
+            </button>
+
+            <form id="financeForm" onsubmit="addTransaction(event)">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="tipo">Tipo:</label>
+                        <select id="tipo" required>
+                            <option value="">Selecione...</option>
+                            <option value="entrada">Entrada</option>
+                            <option value="saida">Saída</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="valor">Valor (R$):</label>
+                        <input type="number" id="valor" step="0.01" required placeholder="0,00">
+                    </div>
+                    <div class="form-group">
+                        <label for="descricao">Descrição:</label>
+                        <input type="text" id="descricao" required placeholder="Ex: Venda de soja, Compra de fertilizante">
+                    </div>
+                    <div class="form-group">
+                        <label for="data">Data:</label>
+                        <input type="date" id="data" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Registrar Transação</button>
+            </form>
+
+            <div class="transactions" id="transactionsList">
+                <h3>Últimas Transações</h3>
+                <div id="transactionsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let transactions = [
+            { tipo: 'entrada', valor: 8500, descricao: 'Venda de soja', data: '2026-04-28' },
+            { tipo: 'saida', valor: 3200, descricao: 'Compra fertilizante', data: '2026-04-27' },
+            { tipo: 'entrada', valor: 12500, descricao: 'Venda gado', data: '2026-04-25' }
+        ];
+
+        function showForm(tipo) {
+            document.getElementById('mainScreen').style.display = 'none';
+            document.getElementById('secondaryScreen').classList.add('active');
+            document.getElementById('tipo').value = tipo;
+            document.getElementById('data').valueAsDate = new Date();
+            updateTransactionsList();
+            updateStats();
+        }
+
+        function showMainScreen() {
+            document.getElementById('secondaryScreen').classList.remove('active');
+            document.getElementById('mainScreen').style.display = 'flex';
+        }
+
+        function addTransaction(event) {
+            event.preventDefault();
+            
+            const tipo = document.getElementById('tipo').value;
+            const valor = parseFloat(document.getElementById('valor').value);
+            const descricao = document.getElementById('descricao').value;
+            const data = document.getElementById('data').value;
+
+            transactions.unshift({
+                tipo,
+                valor,
+                descricao,
+                data
+            });
+
+            document.getElementById('financeForm').reset();
+            document.getElementById('tipo').value = tipo;
+            document.getElementById('data').valueAsDate = new Date();
+
+            updateTransactionsList();
+            updateStats();
+            
+            alert('Transação registrada com sucesso!');
+        }
+
+        function updateTransactionsList() {
+            const container = document.getElementById('transactionsContainer');
+            container.innerHTML = '';
+
+            transactions.slice(0, 5).forEach(transaction => {
+                const div = document.createElement('div');
+                div.className = `transaction-item`;
+                div.innerHTML = `
+                    <div>
+                        <div class="transaction-type transaction-${transaction.tipo}">${transaction.tipo.toUpperCase()}</div>
+                        <div>${transaction.descricao}</div>
+                        <div>${new Date(transaction.data).toLocaleDateString('pt-BR')}</div>
+                    </div>
+                    <div class="transaction-value ${transaction.tipo === 'entrada' ? 'entrada' : 'saida'}">
+                        ${transaction.tipo === 'entrada' ? '+' : '-'}${(transaction.valor).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateStats() {
+            const entradas = transactions
+                .filter(t => t.tipo === 'entrada')
+                .reduce((sum, t) => sum + t.valor, 0);
+            
+            const saidas = transactions
+                .filter(t => t.tipo === 'saida')
+                .reduce((sum, t) => sum + t.valor, 0);
+            
+            const saldo = entradas - saidas;
+
+            document.querySelector('.stat-value.entrada').textContent = entradas.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+            document.querySelector('.stat-value.saida').textContent = saidas.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+            document.querySelector('.stat-value.saldo').textContent = saldo.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+        }
+
+        // Inicializar
+        document.getElementById('data').valueAsDate = new Date();
+        updateTransactionsList();
+        updateStats();
+    </script>
+</body>
+</html>
